@@ -87,7 +87,7 @@ reg_periksa.no_rawat=rujuk.no_rawat and reg_periksa.kd_dokter=dokter.kd_dokter w
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Dokter Rumah Sakit Indriati Boyolali,]]></text>
+				<text><![CDATA[Dokter Rumah Sakit RSU ADELLA SLAWI]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Transparent" x="341" y="530" width="10" height="17" uuid="87af26d9-706b-46ea-8105-603bd3699ddc"/>

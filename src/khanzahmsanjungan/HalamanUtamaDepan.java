@@ -125,7 +125,7 @@ public class HalamanUtamaDepan extends javax.swing.JFrame {
         jPanel1.setLayout(new java.awt.GridLayout(4, 2));
 
         btnAdmin10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/antrianpasien.png"))); // NOI18N
-        btnAdmin10.setText("ANTRIAN PASIEN");
+        btnAdmin10.setText("CETAK ANTRIAN");
         btnAdmin10.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
         btnAdmin10.setIconTextGap(0);
         btnAdmin10.setMargin(new java.awt.Insets(50, 0, 50, 0));
@@ -281,10 +281,26 @@ public class HalamanUtamaDepan extends javax.swing.JFrame {
 
     private void btnAdmin10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdmin10ActionPerformed
 //        JOptionPane.showMessageDialog(rootPane, "Mohon maaf, fitur masih dalam tahap pengembangan");
-        HalamanUtamaAntrian pilih = new HalamanUtamaAntrian();
+        // PERUBAHAN CETAK
+        DlgAmbilAntrean pilih = new DlgAmbilAntrean(null, true);
+        pilih.setNoAntrian("ANTRIAN WALKIN", "A", "Loket");
         pilih.setSize(this.getWidth(), this.getHeight());
         pilih.setLocationRelativeTo(this);
         pilih.setVisible(true);
+        // this.dispose();
+        
+//        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+//        String sqlQuery = "type, noantrian, postdate, start_time, end_time";
+//        String[] values = new String[]{jnsloket, String.valueOf(antriansekarang), Sequel.cariIsi("select current_date()"), Sequel.cariIsi("select current_time()"), "00:00:00"};
+//
+//        if (Sequel.menyimpantfautoincrement("antrian_loket", sqlQuery, values.length, values) == true) {
+//            CetakAntrian(lblNamaAntrian.getText(), antriansekarang, Sequel.cariIsi("select current_date()"), Sequel.cariIsi("select current_time()"));
+//            lblNamaAntrian.setText("");
+//            lblNoAntrian.setText("");
+//            antriansekarang = 0;
+//            dispose();
+//        }
+//        this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_btnAdmin10ActionPerformed
 
     private void btnAdmin11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdmin11ActionPerformed

@@ -481,7 +481,7 @@
     <div class="main-container">
         <div class="header">
             <h1><i class="fas fa-hospital"></i> Display Antrian</h1>
-            <div class="hospital-name">RS Indriati Boyolali</div>
+            <div class="hospital-name">RSU ADELLA SLAWI</div>
             <div class="datetime">
                 <i class="fas fa-calendar-alt"></i>
                 <span id="currentDateTime"></span>

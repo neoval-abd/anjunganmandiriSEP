@@ -2057,7 +2057,7 @@ public class DlgRegistrasiSEPPertama extends javax.swing.JDialog {
                         + "\"tglSep\": \"" + Valid.SetTgl(TanggalSEP.getSelectedItem() + "") + "\","
                         + "\"jnsPelayanan\": \"" + JenisPelayanan.getSelectedItem().toString().substring(0, 1) + "\","
                         + "\"jnsPengajuan\": \"2\","
-                        + "\"keterangan\": \"Pengajuan SEP Finger oleh Anjungan Mandiri RS Indriati Boyolali\","
+                        + "\"keterangan\": \"Pengajuan SEP Finger oleh Anjungan Mandiri RSU ADELLA SLAWI\","
                         + "\"user\": \"NoRM:" + TNoRM.getText() + "\""
                         + "}"
                         + "}"
@@ -2792,7 +2792,7 @@ public class DlgRegistrasiSEPPertama extends javax.swing.JDialog {
                 isNumber();
                 Kdpnj.setText("BPJ");
                 nmpnj.setText("BPJS");
-                Catatan.setText("Anjungan Mandiri RS Indriati Boyolali");
+                Catatan.setText("Anjungan Mandiri RSU ADELLA SLAWI");
 
                 KdPoliTerapi.setText("");
                 NmPoliTerapi.setText("");
@@ -2912,7 +2912,7 @@ public class DlgRegistrasiSEPPertama extends javax.swing.JDialog {
                 isNumber();
                 Kdpnj.setText("BPJ");
                 nmpnj.setText("BPJS");
-                Catatan.setText("Anjungan Mandiri RS Indriati Boyolali");
+                Catatan.setText("Anjungan Mandiri RSU ADELLA SLAWI");
 
                 KdPoliTerapi.setText("");
                 NmPoliTerapi.setText("");
@@ -2948,7 +2948,7 @@ public class DlgRegistrasiSEPPertama extends javax.swing.JDialog {
                 + "FROM\n"
                 + "	bridging_sep where bridging_sep.no_sep='" + noSEP + "' ");
         String tglkontrol = Sequel.cariIsi("select bridging_surat_kontrol_bpjs.tgl_rencana from bridging_surat_kontrol_bpjs where bridging_surat_kontrol_bpjs.no_surat='" + noSKDP + "'");
-        Catatan.setText("Anjungan Mandiri RS Indriati Boyolali");
+        Catatan.setText("Anjungan Mandiri RSU ADELLA SLAWI");
         if (!tglkontrol.equals(Sequel.cariIsi("select current_date()"))) {
             String kdDokterKontrol = Sequel.cariIsi("select bridging_surat_kontrol_bpjs.kd_dokter_bpjs from bridging_surat_kontrol_bpjs where bridging_surat_kontrol_bpjs.no_surat='" + noSKDP + "'");
             String KdPoliKontrol = Sequel.cariIsi("select bridging_surat_kontrol_bpjs.kd_poli_bpjs from bridging_surat_kontrol_bpjs where bridging_surat_kontrol_bpjs.no_surat='" + noSKDP + "'");
@@ -4092,7 +4092,7 @@ public class DlgRegistrasiSEPPertama extends javax.swing.JDialog {
                 isNumber();
                 Kdpnj.setText("BPJ");
                 nmpnj.setText("BPJS");
-                Catatan.setText("Anjungan Mandiri RS Indriati Boyolali");
+                Catatan.setText("Anjungan Mandiri RSU ADELLA SLAWI");
 
                 KdPoliTerapi.setText("");
                 NmPoliTerapi.setText("");

@@ -4,8 +4,8 @@
  Source Server         : DB SERVER UBUNTU
  Source Server Type    : MariaDB
  Source Server Version : 100338
- Source Host           : 192.168.15.111:3306
- Source Schema         : SIMRS_INDRIATI
+ Source Host           : 192.168.20.167:3306
+ Source Schema         : SIMRS_ADELLA-SLAWI
 
  Target Server Type    : MariaDB
  Target Server Version : 100338

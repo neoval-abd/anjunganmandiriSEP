@@ -35,18 +35,18 @@ public class koneksiDB {
                 dataSource.setPassword(EnkripsiAES.decrypt(prop.getProperty("PAS")));
                 connection = dataSource.getConnection();
                 String databasestatus = "";
-                if (EnkripsiAES.decrypt(prop.getProperty("HOST")).equals("192.168.15.111")) {
+                if (EnkripsiAES.decrypt(prop.getProperty("HOST")).equals("192.168.20.167")) {
                     databasestatus = " DATABASE PRODUCTION";
-                } else if (EnkripsiAES.decrypt(prop.getProperty("HOST")).equals("192.168.15.115")) {
+                } else if (EnkripsiAES.decrypt(prop.getProperty("HOST")).equals("192.168.20.22")) {
                     databasestatus = " DATABASE BACKUP";
                 } else {
                     databasestatus = " DATABASE DUMMY";
                 }
-                System.out.println("  Berhasil terhubung dengan basis data Indriati Boyolali : " + databasestatus + "\n\n"
+                System.out.println("  Berhasil terhubung dengan basis data RSU ADELLA SLAWI : " + databasestatus + "\n\n"
                         + " +-+-+ +-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+ +-+-+\n"
-                        + "           |R|S| |I|N|D|R|I|A|T|I| |B|O|Y|O|L|A|L|I|            \n"
+                        + "                 |R|S| |A|D|E|L|L|A| |S|L|A|W|I|                \n"
                         + " +-+-+ +-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+-+-+-+\n"
-                        + " |W|E| |W|O|R|K| |F|O|R| |H|E|A|L|T|H|I|E|R| |I|N|D|O|N|E|S|I|A|\n"
+                        + "          |M|E||L|A|Y|A|N|I| |S|E|P|E|N|U|H| |H|A|T|I|          \n"
                         + " +-+-+ +-+-+-+-+ +-+-+-+ +-+-+-+-+-+-+-+-+-+ +-+-+-+-+-+-+-+-+-+\n\n"
                         + "  Licensi yang dianut di software ini dapat dilihat di : \n"
                         + "  https://en.wikipedia.org/wiki/Aladdin_Free_Public_License \n\n"

@@ -1139,7 +1139,7 @@ public class DlgCekKunjunganPertamaSEP extends javax.swing.JDialog {
                         + "\"diagRujukan\": \"" + KdPenyakit1.getText() + "\","
                         + "\"tipeRujukan\": \"" + TipeRujukan.getSelectedItem().toString().substring(0, 1) + "\","
                         + "\"poliRujukan\": \"" + KdPoli1.getText() + "\","
-                        + "\"user\": \"ANJUNGANINDRIATI\""
+                        + "\"user\": \"ANJUNGANADELLA\""
                         + "}"
                         + "}"
                         + "}";

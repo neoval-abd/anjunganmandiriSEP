@@ -5258,7 +5258,7 @@ public final class BPJSCekRujukanKartuPCare extends javax.swing.JDialog {
                     + "},"
                     + "\"dpjpLayan\": \"" + (KdDPJPLayanan.getText().equals("") ? "" : KdDPJPLayanan.getText()) + "\","
                     + "\"noTelp\": \"" + TTlp.getText() + "\","
-                    + "\"user\":\"APMINDRIATI\""
+                    + "\"user\":\"APMADELLA\""
                     + "}"
                     + "}"
                     + "}";
@@ -5280,7 +5280,7 @@ public final class BPJSCekRujukanKartuPCare extends javax.swing.JDialog {
                     NmPpkRujukan.getText(), KdPPK.getText(), NmPPK.getText(), JenisPelayanan.getSelectedItem().toString().substring(0, 1), Catatan.getText(), KdPenyakit.getText(), NmPenyakit.getText(),
                     KdPoli.getText(), NmPoli.getText(), Kelas.getSelectedItem().toString().substring(0, 1), (NaikKelas.getSelectedIndex() > 0 ? NaikKelas.getSelectedItem().toString().substring(0, 1) : ""),
                     (Pembiayaan.getSelectedIndex() > 0 ? Pembiayaan.getSelectedItem().toString().substring(0, 1) : ""), (PenanggungJawab.getText().equals("") ? "" : PenanggungJawab.getText()),
-                    LakaLantas.getSelectedItem().toString().substring(0, 1), "APMINDRIATI", TNo.getText(), TNm.getText(), Valid.SetTgl(DTPLahir.getSelectedItem() + ""), peserta, CmbJk.getSelectedItem().toString(), NoKartu.getText(),
+                    LakaLantas.getSelectedItem().toString().substring(0, 1), "APMADELLA", TNo.getText(), TNm.getText(), Valid.SetTgl(DTPLahir.getSelectedItem() + ""), peserta, CmbJk.getSelectedItem().toString(), NoKartu.getText(),
                     "0000-00-00 00:00:00", AsalRujukan.getSelectedItem().toString(), Eksekutif.getSelectedItem().toString(), COB.getSelectedItem().toString(), TTlp.getText(), Katarak.getSelectedItem().toString(),
                     tglkkl, Keterangan.getText(), Suplesi.getSelectedItem().toString(), NoSEPSuplesi.getText(), KdPropinsi.getText(), NmPropinsi.getText(), KdKabupaten.getText(), NmKabupaten.getText(),
                     KdKecamatan.getText(), NmKecamatan.getText(), "", KdDPJP.getText(), NmDPJP.getText(), TujuanKunjungan.getSelectedItem().toString().substring(0, 1),
