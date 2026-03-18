@@ -238,17 +238,72 @@ public class DlgAmbilAntrean extends javax.swing.JDialog {
     }//GEN-LAST:event_BiayaKeyPressed
 
     private void BtnClose2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnClose2ActionPerformed
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        String sqlQuery = "type, noantrian, postdate, start_time, end_time";
-        String[] values = new String[]{jnsloket, String.valueOf(antriansekarang), Sequel.cariIsi("select current_date()"), Sequel.cariIsi("select current_time()"), "00:00:00"};
+//        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+//        String sqlQuery = "type, noantrian, postdate, start_time, end_time";
+//        String[] values = new String[]{jnsloket, String.valueOf(antriansekarang), Sequel.cariIsi("select current_date()"), Sequel.cariIsi("select current_time()"), "00:00:00"};
+//
+//        if (Sequel.menyimpantfautoincrement("antrian_loket", sqlQuery, values.length, values) == true) {
+//            CetakAntrian(lblNamaAntrian.getText(), antriansekarang, Sequel.cariIsi("select current_date()"), Sequel.cariIsi("select current_time()"));
+//            lblNamaAntrian.setText("");
+//            lblNoAntrian.setText("");
+//            antriansekarang = 0;
+//            dispose();
+//        }
+//        this.setCursor(Cursor.getDefaultCursor());
 
-        if (Sequel.menyimpantfautoincrement("antrian_loket", sqlQuery, values.length, values) == true) {
-            CetakAntrian(lblNamaAntrian.getText(), antriansekarang, Sequel.cariIsi("select current_date()"), Sequel.cariIsi("select current_time()"));
-            lblNamaAntrian.setText("");
-            lblNoAntrian.setText("");
-            antriansekarang = 0;
-            dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        try {
+            // Pakai INSERT manual karena nomor adalah PRIMARY KEY char, bukan auto increment
+            String sql = "INSERT INTO antripendaftaran_nomor (nomor, status, jam, loket) " +
+                         "VALUES (?, '0', NOW(), NULL)";
+
+            PreparedStatement pst = koneksi.prepareStatement(sql);
+            pst.setString(1, String.valueOf(antriansekarang)); // nomor char(5)
+
+            int result = pst.executeUpdate();
+
+            if (result > 0) {
+                try {
+                    CetakAntrian(
+                        lblNamaAntrian.getText(),
+                        antriansekarang,
+                        Sequel.cariIsi("select current_date()"),
+                        Sequel.cariIsi("select current_time()")
+                    );
+                } catch (Exception e) {
+                    javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "Gagal mencetak:\n" + e.getMessage(),
+                        "Peringatan Printer",
+                        javax.swing.JOptionPane.WARNING_MESSAGE
+                    );
+                    this.setCursor(Cursor.getDefaultCursor());
+                    return;
+                }
+                lblNamaAntrian.setText("");
+                lblNoAntrian.setText("");
+                antriansekarang = 0;
+                dispose();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal menyimpan data antrian!",
+                    "Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+                );
+            }
+            pst.close();
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Error: " + e.getMessage(),
+                "Error Database",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+            e.printStackTrace();
         }
+
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnClose2ActionPerformed
 
@@ -292,19 +347,44 @@ public class DlgAmbilAntrean extends javax.swing.JDialog {
     }
 
     public void setNoAntrian(String namalabel, String hurufantrian, String tipeloket) {
-        jnsloket = "";
-        if (Sequel.cariInteger("select count(antrian_loket.noantrian) from antrian_loket where round(DATE_FORMAT(postdate, '%d')) = DAY(CURDATE()) AND round(DATE_FORMAT(postdate, '%m')) = MONTH(CURDATE()) AND round(DATE_FORMAT(postdate, '%Y')) = YEAR(CURDATE()) AND type = '" + tipeloket + "'") < 1) {
-            antriansekarang = 1;
-        } else {
-            antriansekarang = Integer.parseInt(Sequel.cariIsi("SELECT MAX(CAST(noantrian as UNSIGNED)) as noantrian FROM antrian_loket WHERE round(DATE_FORMAT(postdate, '%d')) = DAY(CURDATE()) AND round(DATE_FORMAT(postdate, '%m')) = MONTH(CURDATE()) AND round(DATE_FORMAT(postdate, '%Y')) = YEAR(CURDATE()) AND type = '" + tipeloket + "' ORDER BY round(noantrian) DESC")) + 1;
+//        jnsloket = "";
+//        if (Sequel.cariInteger("select count(antrian_loket.noantrian) from antrian_loket where round(DATE_FORMAT(postdate, '%d')) = DAY(CURDATE()) AND round(DATE_FORMAT(postdate, '%m')) = MONTH(CURDATE()) AND round(DATE_FORMAT(postdate, '%Y')) = YEAR(CURDATE()) AND type = '" + tipeloket + "'") < 1) {
+//            antriansekarang = 1;
+//        } else {
+//            antriansekarang = Integer.parseInt(Sequel.cariIsi("SELECT MAX(CAST(noantrian as UNSIGNED)) as noantrian FROM antrian_loket WHERE round(DATE_FORMAT(postdate, '%d')) = DAY(CURDATE()) AND round(DATE_FORMAT(postdate, '%m')) = MONTH(CURDATE()) AND round(DATE_FORMAT(postdate, '%Y')) = YEAR(CURDATE()) AND type = '" + tipeloket + "' ORDER BY round(noantrian) DESC")) + 1;
+//        }
+//
+//        lblNoAntrian.setText(hurufantrian + "" + antriansekarang);
+//        lblNamaAntrian.setText(namalabel);
+//        jnsloket = tipeloket;
+//        hurufantrianget = hurufantrian;
+
+            jnsloket = "";
+            try {
+                // Cek jumlah antrian hari ini
+                int jumlah = Sequel.cariInteger(
+                    "SELECT COUNT(nomor) FROM antripendaftaran_nomor " +
+                    "WHERE DATE(jam) = CURDATE()");
+
+                if (jumlah < 1) {
+                    antriansekarang = 1;
+                } else {
+                    // Cast char ke unsigned karena nomor bertipe char(5)
+                    antriansekarang = Integer.parseInt(Sequel.cariIsi(
+                        "SELECT MAX(CAST(nomor AS UNSIGNED)) " +
+                        "FROM antripendaftaran_nomor " +
+                        "WHERE DATE(jam) = CURDATE()")) + 1;
+                }
+            } catch (Exception e) {
+                antriansekarang = 1; // default kalau error
+                e.printStackTrace();
+            }
+
+            lblNoAntrian.setText(hurufantrian + "" + antriansekarang);
+            lblNamaAntrian.setText(namalabel);
+            jnsloket = tipeloket;
+            hurufantrianget = hurufantrian;
         }
-
-        lblNoAntrian.setText(hurufantrian + "" + antriansekarang);
-        lblNamaAntrian.setText(namalabel);
-        jnsloket = tipeloket;
-        hurufantrianget = hurufantrian;
-
-    }
 
     private void CetakAntrian(String label, Integer noantrian, String tgl, String jam) {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

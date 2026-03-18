@@ -283,7 +283,7 @@ public class HalamanUtamaDepan extends javax.swing.JFrame {
 //        JOptionPane.showMessageDialog(rootPane, "Mohon maaf, fitur masih dalam tahap pengembangan");
         // PERUBAHAN CETAK
         DlgAmbilAntrean pilih = new DlgAmbilAntrean(null, true);
-        pilih.setNoAntrian("ANTRIAN WALKIN", "A", "Loket");
+        pilih.setNoAntrian("ANTRIAN LOKET", "A", "Loket");
         pilih.setSize(this.getWidth(), this.getHeight());
         pilih.setLocationRelativeTo(this);
         pilih.setVisible(true);
