@@ -651,7 +651,7 @@ public class DlgCekSKDPKontrol extends javax.swing.JDialog {
     }//GEN-LAST:event_btnRActionPerformed
 
     private void btnTemplateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTemplateActionPerformed
-        NoRMPasien.setText(NoRMPasien.getText() + "0174R012");
+        NoRMPasien.setText(NoRMPasien.getText() + "0168R005");
     }//GEN-LAST:event_btnTemplateActionPerformed
 
     /**
